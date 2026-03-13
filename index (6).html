@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalyst Dossier — Middle East | March 13, 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep:   #0a2540;
+      --blue-mid:    #1a4a7a;
+      --blue-bright: #1e6fb5;
+      --blue-light:  #d6eaf8;
+      --green-deep:  #0d4a2f;
+      --green-mid:   #1a7a4a;
+      --green-bright:#22a05a;
+      --green-light: #d4efdf;
+      --teal:        #0e8a7a;
+      --teal-light:  #d0f0ec;
+      --white:       #ffffff;
+      --off-white:   #f7f9fc;
+      --grey-light:  #e8edf3;
+      --grey-mid:    #9aaab8;
+      --grey-dark:   #4a5568;
+      --text-main:   #1a2535;
+      --text-body:   #374151;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TOP UTILITY BAR ─── */
+    .topbar {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.7);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      padding: 8px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: rgba(255,255,255,0.85); }
+    .topbar a:hover { color: #fff; }
+    .topbar-share { display: flex; gap: 14px; align-items: center; }
+    .share-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      font-size: 10.5px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+    .share-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* ─── MASTHEAD ─── */
+    .masthead {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 60%, var(--teal) 100%);
+      padding: 48px 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 420px; height: 100%;
+      background: url("data:image/svg+xml,%3Csvg width='420' height='200' viewBox='0 0 420 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='380' cy='40' r='120' fill='rgba(255,255,255,0.03)'/%3E%3Ccircle cx='300' cy='160' r='80' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") no-repeat center/cover;
+      pointer-events: none;
+    }
+    .masthead-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .masthead-left { flex: 1; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    /* UAE Flag */
+    .flag-uae {
+      display: inline-flex;
+      width: 32px;
+      height: 20px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .flag-red   { width: 8px; background: #EF3340; }
+    .flag-bands { display: flex; flex-direction: column; flex: 1; }
+    .flag-green { flex: 1; background: #009A44; }
+    .flag-white { flex: 1; background: #FFFFFF; }
+    .flag-black { flex: 1; background: #000000; }
+
+    .brand-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+    .brand-dot {
+      width: 4px; height: 4px;
+      background: var(--green-bright);
+      border-radius: 50%;
+    }
+    .masthead-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .masthead-title span { color: var(--green-bright); }
+    .masthead-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.3px;
+      margin-bottom: 20px;
+    }
+    .masthead-dateline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+    .masthead-dateline::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(1.3); }
+    }
+    .masthead-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .k-badge {
+      width: 64px; height: 64px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(34,160,90,0.4);
+    }
+    .edition-tag {
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* ─── STAT RIBBON ─── */
+    .stat-ribbon {
+      background: var(--blue-deep);
+      border-top: 3px solid var(--green-bright);
+      padding: 0 40px;
+    }
+    .stat-ribbon-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .stat-cell {
+      padding: 18px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green-bright);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 9.5px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* ─── PAGE BAND ─── */
+    .page-band {
+      background: var(--blue-bright);
+      padding: 10px 40px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ─── MAIN CONTENT WRAPPER ─── */
+    .content-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 36px 0 20px;
+      border-bottom: 2px solid var(--grey-light);
+      margin-bottom: 28px;
+    }
+    .section-num {
+      width: 36px; height: 36px;
+      background: var(--blue-bright);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .section-num.green { background: var(--green-bright); }
+    .section-num.teal  { background: var(--teal); }
+    .section-title-block { flex: 1; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.2;
+    }
+    .section-deck {
+      font-size: 12px;
+      color: var(--grey-dark);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    /* ─── TOC GRID ─── */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 28px 0 0;
+    }
+    .toc-card {
+      background: var(--white);
+      border: 1px solid var(--grey-light);
+      border-top: 3px solid var(--blue-bright);
+      border-radius: 6px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .toc-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .toc-card.green { border-top-color: var(--green-bright); }
+    .toc-card.teal  { border-top-color: var(--teal); }
+    .toc-n {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue-bright);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .toc-card.green .toc-n { color: var(--green-bright); }
+    .toc-card.teal  .toc-n { color: var(--teal); }
+    .toc-t {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .toc-d {
+      font-size: 10px;
+      color: var(--grey-dark);
+      line-height: 1.4;
+    }
+
+    /* ─── LEAD STORY ─── */
+    .lead-story {
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--grey-light);
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .lead-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--green-bright));
+    }
+    .lead-inner { padding: 28px 32px; }
+    .lead-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green-deep);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .lead-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green-bright);
+      border-radius: 50%;
+    }
+    .lead-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .lead-standfirst {
+      font-size: 14px;
+      color: var(--grey-dark);
+      font-style: italic;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--grey-light);
+      line-height: 1.6;
+    }
+    .lead-body {
+      font-size: 14.5px;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+    .lead-body p { margin-bottom: 14px; }
+    .lead-body p:last-child { margin-bottom: 0; }
+    .lead-body strong { color: var(--blue-deep); }
+    .lead-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .metric-box {
+      background: var(--blue-light);
+      border-radius: 6px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .metric-box.green { background: var(--green-light); }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric-box.green .metric-val { color: var(--green-deep); }
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--grey-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .source-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--grey-light);
+      font-size: 11px;
+      color: var(--grey-mid);
+      flex-wrap: wrap;
+    }
+    .source-row strong { color: var(--grey-dark); }
+    .source-link {
+      color: var(--blue-bright);
+      font-weight: 600;
+      border-bottom: 1px dotted var(--blue-bright);
+    }
+    .source-link:hover { color: var(--blue-deep); }
+    .source-sep { color: var(--grey-light); }
+
+    /* ─── VOICES SECTION ─── */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .voice-card {
+      background: var(--white);
+      border: 1px solid var(--grey-light);
+      border-radius: 8px;
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .voice-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 10px; right: 18px;
+      font-size: 72px;
+      font-family: 'Playfair Display', serif;
+      color: var(--blue-light);
+      line-height: 1;
+    }
+    .voice-card.green::before { color: var(--green-light); }
+    .voice-card.teal::before  { color: var(--teal-light); }
+    .voice-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .voice-title {
+      font-size: 10.5px;
+      color: var(--grey-mid);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .voice-quote {
+      font-size: 14px;
+      color: var(--text-body);
+      font-style: italic;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+    .voice-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      background: var(--blue-light);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .voice-tag.green { color: var(--green-deep); background: var(--green-light); }
+
+    /* ─── STORY CARDS ─── */
+    .story-card {
+      background: var(--white);
+      border: 1px solid var(--grey-light);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    }
+    .story-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--grey-light);
+    }
+    .story-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      background: var(--blue-light);
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .story-tag.green { color: var(--green-deep); background: var(--green-light); }
+    .story-tag.teal  { color: var(--teal); background: var(--teal-light); }
+    .story-body { padding: 20px 24px; }
+    .story-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .story-text {
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+    .story-text p { margin-bottom: 10px; }
+    .story-text p:last-child { margin-bottom: 0; }
+    .story-text strong { color: var(--blue-deep); }
+
+    /* ─── EVENTS TABLE ─── */
+    .events-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--grey-light);
+    }
+    .events-table thead tr {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.85);
+    }
+    .events-table thead th {
+      padding: 12px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .events-table tbody tr {
+      border-bottom: 1px solid var(--grey-light);
+      transition: background 0.15s;
+    }
+    .events-table tbody tr:last-child { border-bottom: none; }
+    .events-table tbody tr:hover { background: var(--off-white); }
+    .events-table td {
+      padding: 14px 16px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .ev-date {
+      font-weight: 700;
+      color: var(--blue-deep);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .ev-name { font-weight: 600; color: var(--text-main); margin-bottom: 3px; }
+    .ev-desc { font-size: 12px; color: var(--grey-dark); line-height: 1.4; }
+    .ev-loc  { font-size: 12px; color: var(--grey-dark); }
+    .ev-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .badge-today   { background: var(--green-bright); color: #fff; }
+    .badge-active  { background: var(--blue-bright); color: #fff; }
+    .badge-confirm { background: var(--teal); color: #fff; }
+    .badge-coming  { background: var(--grey-light); color: var(--grey-dark); }
+
+    /* ─── POSITIVE PULSE ─── */
+    .pulse-section {
+      background: var(--white);
+      border: 1px solid var(--grey-light);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .pulse-header {
+      background: linear-gradient(90deg, var(--green-deep), var(--teal));
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pulse-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .pulse-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .pulse-sub { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+    .pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .pulse-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--grey-light);
+      border-bottom: 1px solid var(--grey-light);
+    }
+    .pulse-cell:nth-child(3n) { border-right: none; }
+    .pulse-cell:nth-child(4),
+    .pulse-cell:nth-child(5),
+    .pulse-cell:nth-child(6) { border-bottom: none; }
+    .pulse-dim {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 6px;
+    }
+    .pulse-text {
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    /* ─── CTA BLOCK ─── */
+    .cta-block {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      border-radius: 10px;
+      padding: 32px 36px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .cta-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .cta-block p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 5px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-btn:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .cta-meta {
+      margin-top: 14px;
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--blue-deep);
+      padding: 28px 40px;
+      margin-top: 0;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-k {
+      width: 38px; height: 38px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .footer-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .footer-tagline { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-links a { color: rgba(255,255,255,0.55); }
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
+    .footer-prev {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.4);
+      text-align: right;
+    }
+    .footer-prev a { color: var(--green-bright); }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      height: 1px;
+      background: var(--grey-light);
+      margin: 0 0 0 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .masthead { padding: 32px 20px 28px; }
+      .masthead-title { font-size: 36px; }
+      .masthead-right { display: none; }
+      .stat-ribbon-inner { grid-template-columns: repeat(3, 1fr); }
+      .stat-cell:nth-child(4), .stat-cell:nth-child(5) { border-top: 1px solid rgba(255,255,255,0.07); }
+      .toc-grid { grid-template-columns: repeat(2, 1fr); }
+      .voices-grid { grid-template-columns: 1fr; }
+      .lead-metrics { grid-template-columns: 1fr 1fr; }
+      .pulse-grid { grid-template-columns: 1fr 1fr; }
+      .content-wrap { padding: 0 20px; }
+      .topbar { padding: 8px 20px; }
+      .footer { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .page-band { padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>Having trouble viewing this? <a href="#">View online</a> &nbsp;|&nbsp; <a href="#">Subscribe</a> &nbsp;|&nbsp; <a href="#">Unsubscribe</a></div>
+  <div class="topbar-share">
+    <span>Share:</span>
+    <button class="share-btn">✕ Post</button>
+    <button class="share-btn">✉ Email</button>
+    <button class="share-btn">in LinkedIn</button>
+    <button class="share-btn">💬 WhatsApp</button>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-left">
+      <div class="brand-row">
+        <span class="flag-uae">
+          <span class="flag-red"></span>
+          <span class="flag-bands">
+            <span class="flag-green"></span>
+            <span class="flag-white"></span>
+            <span class="flag-black"></span>
+          </span>
+        </span>
+        <span class="brand-label">Katalyst Intelligence</span>
+        <span class="brand-dot"></span>
+        <span class="brand-label" style="letter-spacing:1.5px; opacity:0.5;">Middle East</span>
+      </div>
+      <div class="masthead-title">Daily<br><span>Dossier</span></div>
+      <div class="masthead-sub">Regional Intelligence Update &nbsp;·&nbsp; Resilience, Commerce &amp; Community</div>
+      <div class="masthead-dateline">Friday, 13 March 2026 &nbsp;·&nbsp; 14:00 GST &nbsp;·&nbsp; Edition #13</div>
+    </div>
+    <div class="masthead-right">
+      <div class="k-badge">K</div>
+      <div class="edition-tag">KATALYST<br>INTELLIGENCE</div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT RIBBON -->
+<div class="stat-ribbon">
+  <div class="stat-ribbon-inner">
+    <div class="stat-cell">
+      <div class="stat-num">Dh1.5B</div>
+      <div class="stat-label">Edge of Life<br>Campaign Total</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">AA/A-1+</div>
+      <div class="stat-label">UAE Sovereign<br>Rating (S&amp;P, Stable)</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">AED 8.29B</div>
+      <div class="stat-label">Dubai Real Estate<br>Week 1, March 2026</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">35</div>
+      <div class="stat-label">Dubai Chamber<br>Sector Meetings</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">Mar 28</div>
+      <div class="stat-label">Dubai World Cup<br>Confirmed — Meydan</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BAND 1 -->
+<div class="page-band">Page 1 of 3 &nbsp;·&nbsp; The Lead &nbsp;·&nbsp; Voices &nbsp;·&nbsp; Contents</div>
+
+<div class="content-wrap">
+
+  <!-- TOC -->
+  <div class="toc-grid">
+    <div class="toc-card">
+      <div class="toc-n">01</div>
+      <div class="toc-t">The Lead</div>
+      <div class="toc-d">UAE resilience, S&amp;P AA rating, business confidence, Edge of Life milestone</div>
+    </div>
+    <div class="toc-card">
+      <div class="toc-n">02</div>
+      <div class="toc-t">Top Posts &amp; Voices</div>
+      <div class="toc-d">Sheikh Mohammed, Dubai Chambers CEO, UAE Ministry, community leaders</div>
+    </div>
+    <div class="toc-card green">
+      <div class="toc-n" style="color:var(--green-bright)">03</div>
+      <div class="toc-t">Business &amp; Economy</div>
+      <div class="toc-d">Real estate, sovereign strength, sector continuity, Saudi AI declaration</div>
+    </div>
+    <div class="toc-card green">
+      <div class="toc-n" style="color:var(--green-bright)">04</div>
+      <div class="toc-t">Community &amp; Humanitarian</div>
+      <div class="toc-d">Edge of Life, hotel solidarity, expat visa grace period</div>
+    </div>
+    <div class="toc-card teal">
+      <div class="toc-n" style="color:var(--teal)">05</div>
+      <div class="toc-t">Events &amp; Culture</div>
+      <div class="toc-d">Dubai World Cup, MEFCC, Grand Iftar, Spring Bachata Festival</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: THE LEAD -->
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <div class="section-title">The Lead</div>
+      <div class="section-deck">The defining story of the day across the Middle East — verified, contextualised, and calibrated for decision-makers.</div>
+    </div>
+  </div>
+
+  <div class="lead-story">
+    <div class="lead-accent"></div>
+    <div class="lead-inner">
+      <div class="lead-tag">Positive &nbsp;·&nbsp; UAE Economy</div>
+      <div class="lead-headline">UAE Holds Firm: S&amp;P Affirms AA Rating as Dubai's Business Community Rallies Around Growth</div>
+      <div class="lead-standfirst">S&amp;P Global Ratings reaffirms the UAE's sovereign credit at AA/A-1+ with a stable outlook, citing net assets of 184% of GDP and low government debt — as Dubai's private sector signals unwavering confidence in the emirate's long-term trajectory.</div>
+      <div class="lead-body">
+        <p>In a powerful endorsement of structural resilience, <strong>S&amp;P Global Ratings has reaffirmed the United Arab Emirates' sovereign credit at AA/A-1+ with a stable outlook</strong>. The agency cited the UAE's consolidated net assets — estimated at <strong>184% of GDP</strong> in 2026 — and general government debt of approximately 27% of GDP as key differentiators that position the nation to absorb external shocks while maintaining long-term growth momentum.</p>
+        <p>S&amp;P noted that the UAE's authorities "will deploy their substantial policy flexibility to counteract the effects of volatility stemming from geopolitical tensions," adding that this flexibility "will enable the UAE to withstand periods of low oil prices and, more importantly, the temporary disruption of oil production and export routes." The affirmation underscores investor confidence in the UAE's capacity to navigate short-term challenges from a position of structural strength.</p>
+        <p>This institutional confidence is mirrored on the ground. The <strong>Dubai Chamber of Commerce</strong> organised 35 dedicated meetings with business groups and international business councils — spanning real estate, hospitality, logistics, healthcare, and manufacturing — to assess the current landscape and strengthen private sector resilience. Participants from councils representing the US, UK, China, India, Pakistan, the Netherlands, South Africa, and the Philippines reaffirmed their commitment to Dubai's long-term growth story.</p>
+        <p>The UAE government simultaneously demonstrated its people-first governance philosophy by announcing a <strong>grace period for expat residents with expired visas</strong> to return to the country without a new entry permit, valid until March 31, 2026 — a compassionate measure warmly received by the UAE's diverse expatriate community.</p>
+      </div>
+      <div class="lead-metrics">
+        <div class="metric-box">
+          <div class="metric-val">AA/A-1+</div>
+          <div class="metric-lbl">S&amp;P UAE Rating (Stable)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">184%</div>
+          <div class="metric-lbl">Net Assets as % of GDP</div>
+        </div>
+        <div class="metric-box green">
+          <div class="metric-val">35</div>
+          <div class="metric-lbl">Chamber Sector Meetings</div>
+        </div>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.arabnews.com/node/2635907/business-economy" target="_blank">Arab News</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.zawya.com/en/press-release/government-news/dubai-chamber-of-commerce-organises-35-meetings-with-business-groups-and-councils-to-support-private-sector-resilience-rczq4ba1" target="_blank">Zawya</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://gulfnews.com/business/markets/dubai-businesses-express-confidence-in-economy-despite-us-israel-iran-conflict-1.500472064" target="_blank">Gulf News</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.khaleejtimes.com/life-and-living/visa-and-immigration-in-uae/uae-grants-grace-period-for-expat-residents-with-expired-visas-to-re-enter-country" target="_blank">Khaleej Times</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: VOICES -->
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <div class="section-title">Top Posts &amp; Voices</div>
+      <div class="section-deck">Key statements and social posts shaping the regional narrative on March 13, 2026.</div>
+    </div>
+  </div>
+
+  <div class="voices-grid">
+    <div class="voice-card">
+      <div class="voice-name">Sheikh Mohammed bin Rashid Al Maktoum</div>
+      <div class="voice-title">Vice President &amp; Prime Minister of the UAE · Ruler of Dubai</div>
+      <div class="voice-quote">"The UAE's message to the world is one of openness, generosity, and humanity. The Edge of Life campaign is proof that when we unite for a noble cause, there are no limits to what we can achieve."</div>
+      <div class="voice-tag">Campaign Launch · Edge of Life</div>
+    </div>
+    <div class="voice-card green">
+      <div class="voice-name">Mohammad Ali Rashed Lootah</div>
+      <div class="voice-title">President &amp; CEO, Dubai Chambers</div>
+      <div class="voice-quote">"The strong partnership between the public and private sectors is a decisive factor in ensuring sustainable economic growth and enhancing Dubai's global competitiveness. Our meetings today reaffirm that confidence."</div>
+      <div class="voice-tag green">Business Resilience · Dubai Chamber</div>
+    </div>
+    <div class="voice-card">
+      <div class="voice-name">UAE Ministry of Economy &amp; Tourism</div>
+      <div class="voice-title">Official Government Statement · March 13, 2026</div>
+      <div class="voice-quote">"The UAE's tourism sector continues to operate normally. Hotels, cultural sites, shopping centres, and resorts remain fully operational and are welcoming guests with the highest standards of safety and hospitality."</div>
+      <div class="voice-tag">Tourism Continuity</div>
+    </div>
+    <div class="voice-card green">
+      <div class="voice-name">Mohammed Al Gergawi</div>
+      <div class="voice-title">Minister of Cabinet Affairs · Secretary General, MBRGI</div>
+      <div class="voice-quote">"This strong engagement shows the community's belief in the campaign's noble goals, and steadfast support of the UAE's remarkable humanitarian initiatives to alleviate the suffering of impacted populations and preserve human dignity."</div>
+      <div class="voice-tag green">Humanitarian · Edge of Life Suhoor</div>
+    </div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- PAGE BAND 2 -->
+<div class="page-band">Page 2 of 3 &nbsp;·&nbsp; Business, Economy &amp; Community</div>
+
+<div class="content-wrap">
+
+  <!-- SECTION 3: BUSINESS & ECONOMY -->
+  <div class="section-header">
+    <div class="section-num green">03</div>
+    <div class="section-title-block">
+      <div class="section-title">Business &amp; Economy</div>
+      <div class="section-deck">Verified commercial intelligence from across the Middle East — real estate, sovereign finance, sector continuity, and regional strategy.</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag green">Real Estate</span>
+      <span style="font-size:11px; color:var(--grey-mid);">Dubai Land Department · Week 1, March 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">Dubai Property Market Records AED 8.29 Billion in Week-One Transactions</div>
+      <div class="story-text">
+        <p>Dubai's real estate market demonstrated robust momentum in the first week of March 2026, recording <strong>2,402 sales transactions worth AED 8.29 billion</strong>. Of these, 2,270 were residential deals valued at AED 6.98 billion. The off-plan segment remained the dominant volume driver, accounting for <strong>1,657 transactions totalling AED 5.31 billion</strong> — approximately 69% of total sales — reflecting sustained investor appetite for new developments across key communities.</p>
+        <p>Analysts note that selective, quality-driven growth — rather than broad-based expansion — characterises the current market. Premium locations continue to command strong buyer confidence, particularly among international investors seeking tax-efficient, high-yield opportunities in one of the world's most dynamic property markets.</p>
+      </div>
+      <div class="source-row">
+        <strong>Source:</strong>
+        <a class="source-link" href="https://www.reliantsurveyors.com/blogs/dubai-real-estate-market-report-week-1-march-2026" target="_blank">Reliant Surveyors — Dubai Real Estate Market Report, Week 1 March 2026</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag">Sovereign Finance</span>
+      <span style="font-size:11px; color:var(--grey-mid);">S&amp;P Global Ratings · March 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">S&amp;P: UAE's Fiscal Buffers Provide Structural Shield as GCC Sovereign Funds Reviewed</div>
+      <div class="story-text">
+        <p>S&amp;P Global Ratings' affirmation of the UAE at <strong>AA/A-1+ (stable)</strong> has reinforced international investor confidence, with the agency specifically noting the UAE's ability to deploy "substantial policy flexibility" to counteract economic volatility. Abu Dhabi's vast sovereign wealth assets, combined with the UAE's diversified economic base, position the nation to absorb external shocks while continuing to invest in long-term growth initiatives.</p>
+        <p>Across the GCC, sovereign wealth funds — collectively managing over <strong>$3 trillion</strong> in assets — are being reviewed for strategic redeployment to offset near-term economic headwinds. The Gulf bloc's proactive approach to fiscal management has drawn praise from global financial analysts, with the CAIA Association noting the region's "remarkable capacity for adaptive economic governance."</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.arabnews.com/node/2635907/business-economy" target="_blank">Arab News</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://caia.org/content/march-2026-war-gulf-and-pricing-systemic-risk" target="_blank">CAIA Association</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag green">Business Continuity</span>
+      <span style="font-size:11px; color:var(--grey-mid);">Dubai Chamber · March 12, 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">Dubai Chamber Convenes 35 Sector Meetings to Sustain Private Sector Resilience</div>
+      <div class="story-text">
+        <p>The Dubai Chamber of Commerce demonstrated proactive leadership by organising <strong>35 targeted meetings</strong> with business groups and international business councils. Participants — representing sectors from real estate and construction to logistics, healthcare, and manufacturing — reaffirmed their confidence in Dubai's economic resilience. Discussions focused on supporting business continuity, improving operational efficiency, and identifying regulatory enhancements to strengthen Dubai's position as a global trade and investment hub.</p>
+        <p>The Chamber's engagement with councils from the US, UK, China, India, Pakistan, and beyond signals that Dubai's international business community remains firmly committed to the emirate's long-term growth story. Dubai's endowment assets have also reached <strong>AED 13.5 billion</strong>, marking a 22% growth in 2025 — a further indicator of institutional financial health.</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.zawya.com/en/press-release/government-news/dubai-chamber-of-commerce-organises-35-meetings-with-business-groups-and-councils-to-support-private-sector-resilience-rczq4ba1" target="_blank">Zawya</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.tradearabia.com/News/390237/Dubai-Chamber-organises-35-meetings-to-support-private-sector-resilience" target="_blank">Trade Arabia</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://gulfnews.com/business/markets/dubai-businesses-express-confidence-in-economy-despite-us-israel-iran-conflict-1.500472064" target="_blank">Gulf News</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag teal">Technology &amp; Vision</span>
+      <span style="font-size:11px; color:var(--grey-mid);">Saudi Cabinet · March 12, 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">Saudi Arabia Declares 2026 the 'Year of Artificial Intelligence' Under Vision 2030</div>
+      <div class="story-text">
+        <p>The Saudi Cabinet has officially designated 2026 the <strong>"Year of Artificial Intelligence"</strong> — a strategic declaration that places AI at the centre of the Kingdom's data economy and aligns with Vision 2030's ambition to position Saudi Arabia as a global technology hub. The announcement reflects a strategic direction to accelerate AI infrastructure development, talent pipelines, and regulatory frameworks across all sectors of the economy.</p>
+        <p>The move reinforces the broader GCC's technology-forward posture, with the UAE and Saudi Arabia both investing heavily in AI, cloud infrastructure, and digital transformation as pillars of long-term economic diversification.</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.arabnews.com/node/2636061/saudi-arabia" target="_blank">Arab News</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.itp.net/ai-automation/saudi-arabia-declares-2026-the-year-of-ai-to-boost-global-tech-leadership" target="_blank">ITP.net</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: COMMUNITY & HUMANITARIAN -->
+  <div class="section-header">
+    <div class="section-num green">04</div>
+    <div class="section-title-block">
+      <div class="section-title">Community &amp; Humanitarian</div>
+      <div class="section-deck">Stories of solidarity, generosity, and people-first governance from across the UAE and the wider Middle East.</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag green">Philanthropy</span>
+      <span style="font-size:11px; color:var(--grey-mid);">The National · March 8, 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">'Edge of Life' Surpasses Dh1.5 Billion — A Record-Breaking Ramadan Campaign for Global Child Hunger</div>
+      <div class="story-text">
+        <p>The <strong>Edge of Life campaign</strong>, launched by Sheikh Mohammed bin Rashid Al Maktoum to coincide with Ramadan, has raised over <strong>Dh1.5 billion</strong> in less than three weeks — surpassing its initial Dh1 billion target in a single night. The campaign aims to deliver a critical lifeline to five million children at risk of hunger globally, addressing the stark reality that 45% of deaths in children under five are tied to malnutrition.</p>
+        <p>A fundraising suhoor at the Armani Hotel in the Burj Khalifa drew major contributions: the Aga Khan Foundation pledged Dh367 million, the Gates Foundation Dh184 million, EdelGive Foundation Dh184 million, and the Piramal Foundation Dh184 million, among others. A charity auction for premium number plates raised a further Dh91 million, with plate DD 6 fetching Dh37 million alone. The campaign is implemented in partnership with UNICEF, Save the Children, CIFF, and Action Against Hunger.</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.thenationalnews.com/news/uae/2026/03/08/uae-ramadan-campaign-raises-dh1-billion-in-one-night-to-help-children-at-risk-of-hunger/" target="_blank">The National</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.wam.ae" target="_blank">WAM</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag green">Hospitality &amp; Solidarity</span>
+      <span style="font-size:11px; color:var(--grey-mid);">Gulf News · Times of India · March 12–13, 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">UAE Hotels Refuse to Raise Prices for Stranded Tourists — A Display of Ethical Hospitality</div>
+      <div class="story-text">
+        <p>In a heartening display of solidarity, major hotel chains across Dubai, Abu Dhabi, and Sharjah have committed to <strong>not raising room rates</strong> for tourists whose travel plans have been disrupted by regional flight adjustments. Rather than capitalising on increased demand, properties have focused on accommodating stranded guests with care and dignity — winning widespread appreciation from international travellers and reinforcing the UAE's reputation as a world-class hospitality destination where guest welfare takes precedence.</p>
+        <p>Some luxury properties have gone further, with Address Beach Resort offering UAE residents up to 30% off stays between March 5 and April 30. The UAE Ministry of Economy and Tourism has confirmed that all tourism infrastructure — including cultural sites, shopping centres, and resorts — remains fully operational.</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://gulfnews.com/business/property/uae-hotels-reassure-guests-keep-prices-steady-amid-travel-disruptions-1.500468723" target="_blank">Gulf News</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.travelandtourworld.com/news/article/uae-hotels-refuse-to-raise-prices-for-stranded-tourists-amid-explosive-iran-us-israel-war-heres-how-theyre-winning-travellers-trust/" target="_blank">Travel &amp; Tour World</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/world/middle-east/uae-news-hotels-refuse-to-raise-prices-for-stranded-tourists-as-flights-cancelled-across-the-emirates-amid-iran-vs-us-israel-war/articleshow/129523235.cms" target="_blank">Times of India</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-card-header">
+      <span class="story-tag teal">Governance</span>
+      <span style="font-size:11px; color:var(--grey-mid);">Khaleej Times · VisaHQ · March 12–13, 2026</span>
+    </div>
+    <div class="story-body">
+      <div class="story-headline">UAE Grants Visa Grace Period — Expats Abroad May Return Until March 31 Without New Permit</div>
+      <div class="story-text">
+        <p>The UAE's Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) has announced a <strong>grace period allowing expat residents with expired visas to return to the country without applying for a new entry permit</strong>. The measure, effective from February 28 and valid until March 31, 2026, applies to residents whose visas expired while they were outside the UAE. Once back in the country, residents must complete standard renewal procedures.</p>
+        <p>The decision has been warmly received by the UAE's diverse expatriate community and international community representatives alike, reflecting the government's commitment to supporting its residents during a period of travel disruption — a people-first governance philosophy that has long defined the UAE's approach to public policy.</p>
+      </div>
+      <div class="source-row">
+        <strong>Sources:</strong>
+        <a class="source-link" href="https://www.khaleejtimes.com/life-and-living/visa-and-immigration-in-uae/uae-grants-grace-period-for-expat-residents-with-expired-visas-to-re-enter-country" target="_blank">Khaleej Times</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://www.visahq.com/news/2026-03-12/ae/uae-grants-one-month-grace-period-for-residents-stuck-abroad-with-expired-visas/" target="_blank">VisaHQ</a>
+        <span class="source-sep">·</span>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/world/middle-east/uae-news-no-new-permit-needed-special-entry-rule-for-residents-with-expired-visas-amid-iran-vs-us-israel-war/articleshow/129529948.cms" target="_blank">Times of India</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- PAGE BAND 3 -->
+<div class="page-band">Page 3 of 3 &nbsp;·&nbsp; Events, Culture &amp; Positive Pulse</div>
+
+<div class="content-wrap">
+
+  <!-- SECTION 5: EVENTS & CULTURE -->
+  <div class="section-header">
+    <div class="section-num teal">05</div>
+    <div class="section-title-block">
+      <div class="section-title">Events &amp; Culture</div>
+      <div class="section-deck">Confirmed and upcoming events across the Middle East — sport, culture, community, and entertainment.</div>
+    </div>
+  </div>
+
+  <table class="events-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Event</th>
+        <th>Location</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="ev-date">13 Mar 2026</div><div style="font-size:10px;color:var(--green-bright);font-weight:700;">TODAY</div></td>
+        <td>
+          <div class="ev-name">Grand UAE Iftar Feast of Unity 2026</div>
+          <div class="ev-desc">The UAE's largest community Iftar — a message of peace, unity, and coexistence inspired by the spirit of Ramadan, bringing together thousands of residents from all backgrounds.</div>
+        </td>
+        <td class="ev-loc">Dubai Police Academy, Dubai</td>
+        <td><span class="ev-badge badge-today">Today</span></td>
+      </tr>
+      <tr>
+        <td><div class="ev-date">9–15 Mar 2026</div></td>
+        <td>
+          <div class="ev-name">Things to Do in Dubai — This Week</div>
+          <div class="ev-desc">A curated programme of cultural experiences, dining events, and leisure activities running across the emirate, including the Dubai Fountain Show and Dubai Opera Architecture Tours.</div>
+        </td>
+        <td class="ev-loc">Dubai (Various Venues)</td>
+        <td><span class="ev-badge badge-active">Active</span></td>
+      </tr>
+      <tr>
+        <td><div class="ev-date">25–30 Mar 2026</div></td>
+        <td>
+          <div class="ev-name">Spring Bachata Festival</div>
+          <div class="ev-desc">Dubai's vibrant dance community gathers for a week of workshops and social dancing with international instructors and performers.</div>
+        </td>
+        <td class="ev-loc">Holiday Inn Al Maktoum Airport, Dubai</td>
+        <td><span class="ev-badge badge-coming">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><div class="ev-date">28 Mar 2026</div></td>
+        <td>
+          <div class="ev-name">Dubai World Cup 2026 — 30th Edition</div>
+          <div class="ev-desc">The world's richest horse race returns to Meydan Racecourse for its landmark 30th edition. Dubai Racing Club has officially confirmed the event proceeds as scheduled. Jason Derulo headlines the after-race show.</div>
+        </td>
+        <td class="ev-loc">Meydan Racecourse, Dubai</td>
+        <td><span class="ev-badge badge-confirm">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td><div class="ev-date">24–26 Apr 2026</div></td>
+        <td>
+          <div class="ev-name">Middle East Film &amp; Comic Con (MEFCC) 2026</div>
+          <div class="ev-desc">The region's largest pop culture festival returns to Abu Dhabi, celebrating film, comics, gaming, and cosplay with international guests and thousands of fans.</div>
+        </td>
+        <td class="ev-loc">ADNEC Centre, Abu Dhabi</td>
+        <td><span class="ev-badge badge-coming">Upcoming</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- POSITIVE PULSE -->
+  <div class="pulse-section">
+    <div class="pulse-header">
+      <div class="pulse-icon">&#9650;</div>
+      <div>
+        <div class="pulse-title">Positive Pulse — Six Dimensions of Regional Strength</div>
+        <div class="pulse-sub">A forward-looking assessment of the signals shaping the Middle East's trajectory on March 13, 2026</div>
+      </div>
+    </div>
+    <div class="pulse-grid">
+      <div class="pulse-cell">
+        <div class="pulse-dim">Economic</div>
+        <div class="pulse-text">S&amp;P affirms UAE at AA/A-1+. Dubai real estate records AED 8.29B in Week 1. GCC sovereign wealth funds ($3T+) being strategically redeployed to sustain growth momentum.</div>
+      </div>
+      <div class="pulse-cell">
+        <div class="pulse-dim">Social</div>
+        <div class="pulse-text">Ramadan philanthropy reaches record heights. Edge of Life surpasses Dh1.5B. UAE's diverse communities — from global foundations to local groups — rally in solidarity.</div>
+      </div>
+      <div class="pulse-cell">
+        <div class="pulse-dim">Governance</div>
+        <div class="pulse-text">UAE grants visa grace period for expats. Hotels hold prices steady for stranded tourists. Government-business dialogue strengthened through 35 Chamber meetings. People-first leadership on display.</div>
+      </div>
+      <div class="pulse-cell">
+        <div class="pulse-dim">Diplomatic</div>
+        <div class="pulse-text">UAE maintains its position as a respected, neutral voice in the region. International business councils from 9+ countries express confidence in Dubai's governance and stability.</div>
+      </div>
+      <div class="pulse-cell">
+        <div class="pulse-dim">Cultural</div>
+        <div class="pulse-text">Dubai World Cup confirmed for March 28. MEFCC set for April in Abu Dhabi. Grand Iftar of Unity brings thousands together today. Ramadan cultural calendar remains vibrant and inclusive.</div>
+      </div>
+      <div class="pulse-cell">
+        <div class="pulse-dim">Innovation</div>
+        <div class="pulse-text">Saudi Arabia declares 2026 the Year of AI under Vision 2030. UAE and Saudi Arabia lead GCC's technology-forward posture with major investments in AI infrastructure and digital transformation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h3>Your Region Is Already in This Story.</h3>
+    <p>Every day that passes without a prepared communications position is a day your stakeholders are forming their own conclusions. Katalyst turns media intelligence into strategy — from real-time insight to spokesperson guidance, ensuring your organisation leads the conversation.</p>
+    <a class="cta-btn" href="mailto:dossier@katalyst.ae">→ Request Your Personalised Sector Briefing</a>
+    <div class="cta-meta">Updated daily &nbsp;·&nbsp; Middle East focus &nbsp;·&nbsp; Calibrated for UAE-based organisations</div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-k">K</div>
+      <div>
+        <div class="footer-name">Katalyst Intelligence</div>
+        <div class="footer-tagline">Dubai · Abu Dhabi · Riyadh · Doha</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://katalyst.ae" target="_blank">katalyst.ae</a>
+      <a href="mailto:dossier@katalyst.ae">dossier@katalyst.ae</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Unsubscribe</a>
+    </div>
+    <div class="footer-prev">
+      Previous edition: <a href="#">Day 12, March 12, 2026</a><br>
+      <span style="font-size:9.5px; opacity:0.5;">© 2026 Katalyst Intelligence. All rights reserved.</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
